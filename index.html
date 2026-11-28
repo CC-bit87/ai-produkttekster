@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI-produkttekster</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>AI-produkttekster</h1>
+      <p class="sub">Fra produktdata til færdige webshop-tekster, med kvalitetstjek før noget bliver godkendt.</p>
+    </div>
+    <button id="btn-settings" class="ghost">Indstillinger</button>
+  </header>
+
+  <main>
+    <section class="panel" id="step-data">
+      <h2>1. Produktdata</h2>
+      <p>Upload en CSV-fil fra dit PIM-system (komma eller semikolon) eller brug eksempeldata.
+        Kolonner der bruges: <code>sku, navn, maerke, kategori, egenskaber, stoerrelse, pris</code>.</p>
+      <div class="row">
+        <label class="file">
+          <input type="file" id="file" accept=".csv,text/csv" />
+          <span>Vælg CSV-fil</span>
+        </label>
+        <button id="btn-sample" class="ghost">Brug eksempeldata</button>
+        <span id="data-info" class="muted"></span>
+      </div>
+    </section>
+
+    <section class="panel" id="step-style">
+      <h2>2. Tone og stil</h2>
+      <div class="row">
+        <label>Tone
+          <select id="tone">
+            <option value="venlig">Venlig og jordnær</option>
+            <option value="kort">Kort og præcis</option>
+            <option value="inspirerende">Let og inspirerende</option>
+          </select>
+        </label>
+        <label class="grow">Brandets stilguide (valgfri)
+          <input id="style" type="text" placeholder="Fx: Vi skriver kort, siger du til kunden og nævner altid prisen." />
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="row between">
+        <h2>3. Generér og godkend</h2>
+        <div class="row">
+          <span id="provider-badge" class="badge"></span>
+          <button id="btn-generate" disabled>Generér tekster</button>
+          <button id="btn-export-csv" class="ghost" disabled>Eksportér godkendte (CSV)</button>
+          <button id="btn-export-json" class="ghost" disabled>JSON</button>
+        </div>
+      </div>
+      <div id="summary" class="summary"></div>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>Indstillinger</h2>
+      <label>Model
+        <select id="provider">
+          <option value="demo">Demo (ingen nøgle, skabelon-tekster)</option>
+          <option value="openrouter">OpenRouter (cloud-modeller)</option>
+          <option value="ollama">Ollama (lokal model)</option>
+        </select>
+      </label>
+      <div data-for="openrouter">
+        <label>OpenRouter API-nøgle <input id="or-key" type="password" autocomplete="off" /></label>
+        <label>Model-id <input id="or-model" type="text" /></label>
+        <p class="muted">Nøglen gemmes kun i din egen browser.</p>
+      </div>
+      <div data-for="ollama">
+        <label>Ollama-adresse <input id="ol-url" type="text" /></label>
+        <label>Model <input id="ol-model" type="text" /></label>
+        <p class="muted">Start Ollama med <code>OLLAMA_ORIGINS=*</code>, så browseren må kalde den.</p>
+      </div>
+      <menu><button value="save">Gem</button></menu>
+    </form>
+  </dialog>
+
+  <footer>Lavet af Chanthuru Christian · <a href="https://github.com/CC-bit87/ai-produkttekster">Kildekode</a></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

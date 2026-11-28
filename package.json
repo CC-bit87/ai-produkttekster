@@ -1,0 +1,12 @@
+{
+  "name": "ai-produkttekster",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Webapp der laver danske produkttekster ud fra PIM-data med AI og kvalitetstjek",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}
