@@ -4,20 +4,29 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AI-produkttekster</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
-  <header class="top">
-    <div>
-      <h1>AI-produkttekster</h1>
-      <p class="sub">Fra produktdata til færdige webshop-tekster, med kvalitetstjek før noget bliver godkendt.</p>
+  <div class="bar-top">
+    <div class="wrap bar-row">
+      <span class="brand">ai-produkttekster</span>
+      <span class="tag-demo">Demo</span>
+      <span class="bar-note">Virker uden API-nøgle i demo-tilstand.</span>
+      <button id="btn-settings" class="ghost" type="button">Indstillinger</button>
     </div>
-    <button id="btn-settings" class="ghost">Indstillinger</button>
+  </div>
+  <header class="top">
+    <div class="wrap"><div class="hero">
+      <h1>AI-produkttekster</h1>
+      <p class="sub">Fra produktdata til færdige webshop-tekster, med kvalitetstjek før noget bliver godkendt.</p></div>
+    </div>
   </header>
 
-  <main>
+  <main class="wrap">
     <section class="panel" id="step-data">
-      <h2>1. Produktdata</h2>
+      <h2><span class="step-no">01</span> Produktdata</h2>
       <p>Upload en CSV-fil fra dit PIM-system (komma eller semikolon) eller brug eksempeldata.
         Kolonner der bruges: <code>sku, navn, maerke, kategori, egenskaber, stoerrelse, pris</code>.</p>
       <div class="row">
@@ -31,7 +40,7 @@
     </section>
 
     <section class="panel" id="step-style">
-      <h2>2. Tone og stil</h2>
+      <h2><span class="step-no">02</span> Tone og stil</h2>
       <div class="row">
         <label>Tone
           <select id="tone">
@@ -48,7 +57,7 @@
 
     <section class="panel">
       <div class="row between">
-        <h2>3. Generér og godkend</h2>
+        <h2><span class="step-no">03</span> Generér og godkend</h2>
         <div class="row">
           <span id="provider-badge" class="badge"></span>
           <button id="btn-generate" disabled>Generér tekster</button>
@@ -85,7 +94,7 @@
     </form>
   </dialog>
 
-  <footer>Lavet af Chanthuru Christian · <a href="https://github.com/CC-bit87/ai-produkttekster">Kildekode</a></footer>
+  <footer><div class="wrap">Lavet af Chanthuru Christian · <a href="https://github.com/CC-bit87/ai-produkttekster">Kildekode</a></div></footer>
   <script type="module" src="app.js"></script>
 </body>
 </html>
